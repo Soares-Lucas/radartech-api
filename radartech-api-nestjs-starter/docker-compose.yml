@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: radartech_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: radartech
+      POSTGRES_PASSWORD: radartech
+      POSTGRES_DB: radartech
+    ports:
+      - "5432:5432"
+    volumes:
+      - radartech_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  radartech_postgres_data:
